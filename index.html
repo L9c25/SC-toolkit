@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self' 'unsafe-inline'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'">
+  <title>SC Toolkit</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Compact Header Navigation -->
+    <header class="header">
+      <nav class="nav nav-row-1" role="tablist">
+        <button class="nav-btn active" data-tab="heroes" title="12 Hero HUD Masks + Stroke">Heroes</button>
+        <button class="nav-btn" data-tab="score" title="Score HUD Masks + Stroke">Score</button>
+        <button class="nav-btn" data-tab="item" title="Item Zoom + Scale-synced Stroke">Item</button>
+        <button class="nav-btn" data-tab="map" title="Minimap Zoom">Map</button>
+      </nav>
+      <nav class="nav nav-row-2" role="tablist">
+        <button class="nav-btn" data-tab="ability" title="Deadlock Ability Highlight">Ability</button>
+        <button class="nav-btn" data-tab="time" title="Timer Zoom (test 1)">Time</button>
+        <button class="nav-btn" data-tab="life" title="Life / Health Zoom (test 2)">Life</button>
+        <button class="nav-btn" data-tab="shapes" title="Circles, Batch Trim Paths, Dashes/Dots & FX">Shapes</button>
+      </nav>
+    </header>
+
+    <main class="content">
+      <!-- ==================== TAB 1: HEROES ==================== -->
+      <section class="tab-pane active" id="tab-heroes">
+        <div class="card">
+          <div class="section-label">Left Team (1–6)</div>
+          <div class="pill-grid six" id="hero-left-grid">
+            <button class="pill hero-pill left" data-id="1">1</button>
+            <button class="pill hero-pill left" data-id="2">2</button>
+            <button class="pill hero-pill left" data-id="3">3</button>
+            <button class="pill hero-pill left" data-id="4">4</button>
+            <button class="pill hero-pill left" data-id="5">5</button>
+            <button class="pill hero-pill left" data-id="6">6</button>
+          </div>
+          <div class="section-label mt6">Right Team (7–12)</div>
+          <div class="pill-grid six" id="hero-right-grid">
+            <button class="pill hero-pill right" data-id="7">7</button>
+            <button class="pill hero-pill right" data-id="8">8</button>
+            <button class="pill hero-pill right" data-id="9">9</button>
+            <button class="pill hero-pill right" data-id="10">10</button>
+            <button class="pill hero-pill right" data-id="11">11</button>
+            <button class="pill hero-pill right" data-id="12">12</button>
+          </div>
+          <div class="quick-row mt6">
+            <button class="mini-btn" id="hero-sel-left">1–6</button>
+            <button class="mini-btn" id="hero-sel-right">7–12</button>
+            <button class="mini-btn" id="hero-sel-all">All</button>
+            <button class="mini-btn" id="hero-sel-clear">Clear</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="row between">
+            <label class="chk"><input type="checkbox" id="hero-stroke-on" checked> Stroke</label>
+            <div class="row gap4" id="hero-stroke-controls">
+              <input type="color" id="hero-stroke-color" value="#ffffff" title="Stroke Color">
+              <span class="lbl">Sz</span>
+              <input type="number" id="hero-stroke-size" class="num xs" value="2.95" step="0.1" min="0">
+              <span class="lbl">Hd</span>
+              <input type="number" id="hero-stroke-hard" class="num xs" value="95" step="1" min="0" max="100">
+            </div>
+          </div>
+          <div class="row between mt5" id="hero-stroke-style-row">
+            <span class="lbl">Paint Style</span>
+            <select id="hero-stroke-style" class="sel">
+              <option value="1" selected>On Original Image</option>
+              <option value="2">On Transparent</option>
+              <option value="3">Reveal Original Image</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row wrap gap8 opts-bar">
+          <label class="chk"><input type="checkbox" id="hero-mute" checked> Mute copy</label>
+          <label class="chk"><input type="checkbox" id="hero-adapt" checked> Auto-scale</label>
+          <label class="chk"><input type="checkbox" id="hero-separate"> 1 layer/mask</label>
+        </div>
+
+        <button class="primary-btn" id="btn-hero-apply">Duplicate + Apply Masks</button>
+      </section>
+
+      <!-- ==================== TAB 2: SCORE ==================== -->
+      <section class="tab-pane" id="tab-score">
+        <div class="card">
+          <div class="section-label">Score Masks</div>
+          <div class="pill-grid two">
+            <button class="pill score-pill active" id="score-left">Left Score</button>
+            <button class="pill score-pill active" id="score-right">Right Score</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="row between">
+            <label class="chk"><input type="checkbox" id="score-stroke-on" checked> Stroke</label>
+            <div class="row gap4" id="score-stroke-controls">
+              <input type="color" id="score-stroke-color" value="#ffffff" title="Stroke Color">
+              <span class="lbl">Sz</span>
+              <input type="number" id="score-stroke-size" class="num xs" value="2.95" step="0.1" min="0">
+              <span class="lbl">Hd</span>
+              <input type="number" id="score-stroke-hard" class="num xs" value="95" step="1" min="0" max="100">
+            </div>
+          </div>
+          <div class="row between mt5" id="score-stroke-style-row">
+            <span class="lbl">Paint Style</span>
+            <select id="score-stroke-style" class="sel">
+              <option value="1" selected>On Original Image</option>
+              <option value="2">On Transparent</option>
+              <option value="3">Reveal Original Image</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row wrap gap8 opts-bar">
+          <label class="chk"><input type="checkbox" id="score-mute" checked> Mute copy</label>
+          <label class="chk"><input type="checkbox" id="score-adapt" checked> Auto-scale</label>
+        </div>
+
+        <button class="primary-btn" id="btn-score-apply">Duplicate + Apply Score</button>
+      </section>
+
+      <!-- ==================== TAB 3: ITEM ==================== -->
+      <section class="tab-pane" id="tab-item">
+        <div class="card">
+          <div class="form-grid">
+            <div class="field">
+              <span class="lbl">Enlarge to</span>
+              <div class="input-unit"><input type="number" id="item-enlarge" class="num" value="173" step="1" min="1"><span>%</span></div>
+            </div>
+            <div class="field">
+              <span class="lbl">Hold</span>
+              <div class="input-unit"><input type="number" id="item-hold" class="num" value="1.73" step="0.1" min="0"><span>s</span></div>
+            </div>
+            <div class="field">
+              <span class="lbl">Zoom in</span>
+              <div class="input-unit"><input type="number" id="item-in" class="num" value="67" step="1" min="1"><span>f</span></div>
+            </div>
+            <div class="field">
+              <span class="lbl">Zoom out</span>
+              <div class="input-unit"><input type="number" id="item-out" class="num" value="67" step="1" min="1"><span>f</span></div>
+            </div>
+            <div class="field">
+              <span class="lbl">Bg dim</span>
+              <div class="input-unit"><input type="number" id="item-dim" class="num" value="0" step="5" min="0" max="100"><span>%</span></div>
+            </div>
+            <div class="field">
+              <span class="lbl">Hardness</span>
+              <div class="input-unit"><input type="number" id="item-hard" class="num" value="95" step="1" min="0" max="100"><span>%</span></div>
+            </div>
+          </div>
+
+          <div class="row between mt6 pt5 divider-top">
+            <label class="chk"><input type="checkbox" id="item-outline" checked> Outline</label>
+            <div class="row gap4" id="item-outline-controls">
+              <input type="color" id="item-color" value="#ffffff" title="Stroke Color">
+              <div class="input-unit"><input type="number" id="item-width" class="num xs" value="2.95" step="0.1" min="0.1"><span>px</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row wrap gap8 opts-bar">
+          <label class="chk"><input type="checkbox" id="item-trim" checked> Start at playhead</label>
+          <label class="chk"><input type="checkbox" id="item-mute" checked> Mute copy</label>
+        </div>
+
+        <div class="hint">Stroke Start &amp; End follow Scale speed via the Zoom slider.</div>
+        <button class="primary-btn" id="btn-item-apply">Apply Item Zoom</button>
+      </section>
+
+      <!-- ==================== TAB 4: MAP (Minimap Zoom) ==================== -->
+      <section class="tab-pane" id="tab-map">
+        <div class="card">
+          <div class="row-list">
+            <div class="field">
+              <span class="lbl">Enlarge to:</span>
+              <div class="input-unit"><input type="number" id="map-enlarge" class="num" value="140" step="1" min="1"><span class="u"> %</span></div>
+            </div>
+            <div class="field">
+              <span class="lbl">Zoom in:</span>
+              <div class="input-unit"><input type="number" id="map-in" class="num" value="12" step="1" min="1"><span class="u">frames</span></div>
+            </div>
+            <div class="field">
+              <span class="lbl">Hold:</span>
+              <div class="input-unit"><input type="number" id="map-hold" class="num" value="3" step="0.5" min="0"><span class="u">seconds</span></div>
+            </div>
+            <div class="field">
+              <span class="lbl">Zoom out:</span>
+              <div class="input-unit"><input type="number" id="map-out" class="num" value="12" step="1" min="1"><span class="u">frames</span></div>
+            </div>
+            <div class="field">
+              <span class="lbl">Background dim:</span>
+              <div class="input-unit"><input type="number" id="map-dim" class="num" value="0" step="5" min="0" max="100"><span class="u">%</span></div>
+            </div>
+            <div class="field pt5 divider-top">
+              <label class="chk"><input type="checkbox" id="map-outline"> White outline</label>
+              <div class="input-unit"><input type="number" id="map-ow" class="num" value="3" step="0.5" min="0"><span class="u">px</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hint">Select the gameplay layer, put the playhead at the zoom start.</div>
+        <button class="primary-btn" id="btn-map-zoom">Zoom Map</button>
+
+        <div class="card mt6">
+          <div class="row between">
+            <span class="section-label nomargin">Map mask</span>
+            <span class="mask-status" id="map-mask-label">Using: built-in mask</span>
+          </div>
+          <div class="quick-row mt5">
+            <button class="mini-btn grow" id="btn-map-save">Save Mask from Selected Layer</button>
+            <button class="mini-btn" id="btn-map-reset">Use Built-in</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 5: ABILITY (Ability Highlight) ==================== -->
+      <section class="tab-pane" id="tab-ability">
+        <div class="hint top">Select gameplay and park the playhead.</div>
+
+        <div class="card">
+          <div class="pill-grid two">
+            <button class="ability-btn" data-ability="1">Ability 1</button>
+            <button class="ability-btn" data-ability="2">Ability 2</button>
+            <button class="ability-btn" data-ability="3">Ability 3</button>
+            <button class="ability-btn" data-ability="4">Ability 4</button>
+          </div>
+          <div class="row between mt6 pt5 divider-top">
+            <label class="chk"><input type="checkbox" id="ability-without-label"> Without Label</label>
+          </div>
+        </div>
+
+        <button class="secondary-btn" id="btn-ability-out">Set Out at Playhead</button>
+      </section>
+
+      <!-- ==================== TAB 6: TIME (test 1) ==================== -->
+      <section class="tab-pane" id="tab-time">
+        <div class="card">
+          <div class="form-grid">
+            <div class="field">
+              <span class="lbl">Enlarge to</span>
+              <div class="input-unit"><input type="number" id="time-enlarge" class="num" value="230" step="5" min="1"><span>%</span></div>
+            </div>
+            <div class="field">
+              <span class="lbl">Y Offset</span>
+              <div class="input-unit"><input type="number" id="time-yoff" class="num" value="192" step="4"><span>px</span></div>
+            </div>
+            <div class="field">
+              <span class="lbl">Zoom in</span>
+              <div class="input-unit"><input type="number" id="time-in" class="num" value="15" step="1" min="1"><span>f</span></div>
+            </div>
+            <div class="field disabled" id="time-hold-field">
+              <span class="lbl">Hold</span>
+              <div class="input-unit"><input type="number" id="time-hold" class="num" value="1.3" step="0.1" min="0"><span>s</span></div>
+            </div>
+            <div class="field">
+              <span class="lbl">Zoom out</span>
+              <div class="input-unit"><input type="number" id="time-out" class="num" value="15" step="1" min="0"><span>f</span></div>
+            </div>
+            <div class="field">
+              <span class="lbl">Bg dim</span>
+              <div class="input-unit"><input type="number" id="time-dim" class="num" value="0" step="5" min="0" max="100"><span>%</span></div>
+            </div>
+          </div>
+          <div class="row between mt5 pt5 divider-top">
+            <label class="chk"><input type="checkbox" id="time-bounce" checked> Bounce (Overshoot)</label>
+            <label class="chk"><input type="checkbox" id="time-out-end" checked> Out at end</label>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="row between">
+            <label class="chk"><input type="checkbox" id="time-outline" checked> Outline</label>
+            <div class="row gap4" id="time-outline-controls">
+              <input type="color" id="time-color" value="#ffffff" title="Stroke Color">
+              <span class="lbl">Sz</span>
+              <input type="number" id="time-width" class="num xs" value="2" step="0.5" min="0.1">
+              <span class="lbl">Hd</span>
+              <input type="number" id="time-hard" class="num xs" value="95" step="1" min="0" max="100">
+            </div>
+          </div>
+          <div class="row between mt5 pt5 divider-top">
+            <label class="chk"><input type="checkbox" id="time-glow" checked> Deep Glow 2</label>
+            <div class="row gap4" id="time-glow-controls">
+              <input type="color" id="time-glow-color" value="#ff0000" title="Glow Tint Color">
+              <span class="lbl">Exp</span>
+              <input type="number" id="time-glow-exp" class="num xs" value="0.025" step="0.005" min="0">
+              <span class="lbl">Rad</span>
+              <input type="number" id="time-glow-rad" class="num xs" value="112" step="5" min="0">
+            </div>
+          </div>
+        </div>
+
+        <div class="row wrap gap8 opts-bar">
+          <label class="chk"><input type="checkbox" id="time-trim" checked> Start at playhead</label>
+          <label class="chk"><input type="checkbox" id="time-mute" checked> Mute copy</label>
+        </div>
+
+        <div class="hint">Reversed IN animation plays at the end of the clip/comp.</div>
+        <button class="primary-btn" id="btn-time-apply">Apply Time Zoom</button>
+      </section>
+
+      <!-- ==================== TAB 7: LIFE (test 2) ==================== -->
+      <section class="tab-pane" id="tab-life">
+        <div class="card">
+          <div class="form-grid">
+            <div class="field">
+              <span class="lbl">Enlarge to</span>
+              <div class="input-unit"><input type="number" id="life-enlarge" class="num" value="174" step="5" min="1"><span>%</span></div>
+            </div>
+            <div class="field disabled" id="life-hold-field">
+              <span class="lbl">Hold</span>
+              <div class="input-unit"><input type="number" id="life-hold" class="num" value="1.5" step="0.1" min="0"><span>s</span></div>
+            </div>
+            <div class="field">
+              <span class="lbl">Zoom in</span>
+              <div class="input-unit"><input type="number" id="life-in" class="num" value="34" step="1" min="1"><span>f</span></div>
+            </div>
+            <div class="field">
+              <span class="lbl">Zoom out</span>
+              <div class="input-unit"><input type="number" id="life-out" class="num" value="34" step="1" min="0"><span>f</span></div>
+            </div>
+            <div class="field">
+              <span class="lbl">Bg dim</span>
+              <div class="input-unit"><input type="number" id="life-dim" class="num" value="0" step="5" min="0" max="100"><span>%</span></div>
+            </div>
+            <div class="field">
+              <span class="lbl">Hardness</span>
+              <div class="input-unit"><input type="number" id="life-hard" class="num" value="75" step="1" min="0" max="100"><span>%</span></div>
+            </div>
+          </div>
+          <div class="row between mt5 pt5 divider-top">
+            <label class="chk"><input type="checkbox" id="life-out-end" checked> Out at end</label>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="row between">
+            <label class="chk"><input type="checkbox" id="life-outline" checked> Outline</label>
+            <div class="row gap4" id="life-outline-controls">
+              <input type="color" id="life-color" value="#ffffff" title="Stroke Color">
+              <div class="input-unit"><input type="number" id="life-width" class="num xs" value="2" step="0.5" min="0.1"><span>px</span></div>
+            </div>
+          </div>
+          <div class="row between mt5 pt5 divider-top">
+            <label class="chk"><input type="checkbox" id="life-glow" checked> Deep Glow 2</label>
+            <div class="row gap4" id="life-glow-controls">
+              <input type="color" id="life-glow-color" value="#ff0000" title="Glow Tint Color">
+              <span class="lbl">Exp</span>
+              <input type="number" id="life-glow-exp" class="num xs" value="0.026" step="0.005" min="0">
+              <span class="lbl">Rad</span>
+              <input type="number" id="life-glow-rad" class="num xs" value="118" step="5" min="0">
+            </div>
+          </div>
+        </div>
+
+        <div class="row wrap gap8 opts-bar">
+          <label class="chk"><input type="checkbox" id="life-trim" checked> Start at playhead</label>
+          <label class="chk"><input type="checkbox" id="life-mute" checked> Mute copy</label>
+        </div>
+
+        <div class="hint">Reversed IN animation plays at the end of the clip/comp.</div>
+        <button class="primary-btn" id="btn-life-apply">Apply Life Zoom</button>
+      </section>
+
+      <!-- ==================== TAB 8: SHAPES ==================== -->
+      <section class="tab-pane" id="tab-shapes">
+        <!-- Create Circle -->
+        <div class="card">
+          <div class="section-label">Create Circle</div>
+          <div class="quick-row">
+            <button class="mini-btn preset-btn" data-preset="red" title="Red Ring + 12% Fill">Red</button>
+            <button class="mini-btn preset-btn" data-preset="cyan" title="Cyan Ring + 12% Fill">Cyan</button>
+            <button class="mini-btn preset-btn" data-preset="dashed" title="White Dashed Circle">Dashed</button>
+            <button class="mini-btn preset-btn" data-preset="dots" title="White Dotted Circle">Dots</button>
+            <button class="mini-btn preset-btn" data-preset="cream" title="Deadlock Cream Ring">Cream</button>
+          </div>
+          <div class="row between mt5">
+            <div class="row gap4">
+              <input type="color" id="sh-color" value="#ff0000" title="Stroke Color">
+              <span class="lbl">Sz</span>
+              <input type="number" id="sh-size" class="num xs" value="105" step="5" min="4">
+              <span class="lbl">W</span>
+              <input type="number" id="sh-width" class="num xs" value="2" step="0.5" min="0.5">
+            </div>
+            <select id="sh-style" class="sel">
+              <option value="solid" selected>Solid</option>
+              <option value="dashed">Dashed</option>
+              <option value="dots">Dots</option>
+            </select>
+          </div>
+          <div class="row wrap gap8 mt5">
+            <label class="chk"><input type="checkbox" id="sh-fill" checked> Fill 12%</label>
+            <label class="chk"><input type="checkbox" id="sh-bounce" checked> Bounce 8f</label>
+            <label class="chk"><input type="checkbox" id="sh-spin"> Spin</label>
+            <label class="chk"><input type="checkbox" id="sh-glow"> Deep Glow 2</label>
+          </div>
+          <button class="primary-btn mt5" id="btn-sh-circle">Create Circle</button>
+        </div>
+
+        <!-- Batch Trim Paths -->
+        <div class="card">
+          <div class="section-label">Batch Trim Paths (Selected Shapes)</div>
+          <div class="row between gap4">
+            <select id="sh-trim-mode" class="sel flex1">
+              <option value="in" selected>In (End 0→100)</option>
+              <option value="inout">In + Out (Reverse)</option>
+              <option value="pass">Pass (End + Start)</option>
+            </select>
+            <span class="lbl">Dur</span>
+            <input type="number" id="sh-trim-dur" class="num xs" value="25" step="1" min="2">
+            <span class="lbl">Stg</span>
+            <input type="number" id="sh-trim-stg" class="num xs" value="0" step="1" min="0" title="Stagger frames between layers">
+          </div>
+          <button class="secondary-btn mt5" id="btn-sh-trim">Apply Trim Paths</button>
+        </div>
+
+        <!-- Batch Dashes / Dots & FX -->
+        <div class="card">
+          <div class="section-label">Batch Stroke &amp; FX (Selected Layers)</div>
+          <div class="quick-row">
+            <button class="mini-btn" id="btn-sh-dashed">Dashed</button>
+            <button class="mini-btn" id="btn-sh-dots">Dots</button>
+            <button class="mini-btn" id="btn-sh-solid">Solid</button>
+            <button class="mini-btn" id="btn-sh-spin">Spin Offset</button>
+          </div>
+          <div class="row between mt5">
+            <div class="row gap4">
+              <span class="lbl">Dash</span>
+              <input type="number" id="sh-dash" class="num xs" value="10" step="1" min="0">
+              <span class="lbl">Gap</span>
+              <input type="number" id="sh-gap" class="num xs" value="12" step="1" min="1">
+            </div>
+            <div class="row gap4">
+              <span class="lbl">Spd</span>
+              <input type="number" id="sh-spin-spd" class="num xs" value="60" step="10">
+            </div>
+          </div>
+          <div class="quick-row mt6 pt5 divider-top">
+            <button class="mini-btn fx-btn" id="btn-sh-glow" title="Toggle Deep Glow 2 on selected layers">Deep Glow 2</button>
+            <button class="mini-btn fx-btn" id="btn-sh-roughen" title="Toggle Roughen Edges on selected layers">Roughen</button>
+            <button class="mini-btn fx-btn" id="btn-sh-bounce" title="Apply 8f Bounce Pop-in on selected layers">Bounce 8f</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Compact Status Footer -->
+    <footer class="footer">
+      <span class="status" id="status-text">Ready.</span>
+      <div class="footer-right">
+        <button class="upd-btn" id="btn-check-update" title="Check for updates from GitHub">&#8635;</button>
+        <span class="brand-tag" id="brand-tag">SC Toolkit</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
